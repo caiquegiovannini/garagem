@@ -1,15 +1,19 @@
 {
-    "name": "garagem",
-    "private": true,
-    "workspaces": [
-        "apps/*",
-        "packages/*"
-    ],
-    "scripts": {
-        "format:check": "npm run format:check --workspaces --if-present",
-        "lint": "npm run lint --workspaces --if-present",
-        "build": "npm run build --workspaces --if-present",
-        "test": "npm run test --workspaces --if-present",
-        "final-check": "npm run final-check --workspaces --if-present"
-    }
+  "name": "garagem",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "lint": "npm run lint --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "final-check": "npm run format && npm run final-check --workspaces --if-present"
+  },
+  "devDependencies": {
+    "prettier": "3.9.8"
+  }
 }
